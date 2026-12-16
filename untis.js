@@ -93,6 +93,7 @@ class Untis {
     const opts = (element) => ({ options: { element, startDate: toUntis(from), endDate: toUntis(to), showInfo: true, showSubstText: true, showLsText: true, showStudentgroup: true,
       klasseFields: ['id', 'name', 'longname'], roomFields: ['id', 'name', 'longname'], subjectFields: ['id', 'name', 'longname'], teacherFields: ['id', 'name', 'longname'] } });
     let list;
+    if (!this.child && this.s?.personType === 12) throw new UntisError('Das ist ein Eltern-Zugang von WebUntis. Bitte unter Profil → Kinder eintragen.', 'credentials'); // 12 = Elternteil, hat keinen eigenen Plan
     if (this.child) list = await this.rpc('getTimetable', opts({ id: this.child, type: 5 })); // Elternkonto: Plan des gewählten Kindes
     else try { list = await this.rpc('getTimetable', opts({ id: this.s.personId, type: this.s.personType })); } catch (e) {
       if (e.code || !this.s?.klasseId) throw e;

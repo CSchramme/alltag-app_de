@@ -955,7 +955,7 @@ const routes = {
     if (!a) return send(res, 404, { error: 'unbekannt' });
     if (a.demo) throw bad('Im Demo-Konto lässt sich das nicht ändern.');
     if (typeof b.updateMail === 'boolean') { // Mail bei jedem Update (Beta-Test), gespeichert beim Konto-Dienst
-      const { account } = await accountsApi(`/api/accounts/${a.id}`, 'PATCH', { updateMail: b.updateMail });
+      const { account } = await accountsApi(`/api/accounts/${a.id}`, 'PATCH', { updateMail: b.updateMail, consentVersion: 'update-mail-v1' }); // Fassung des Texts in den Neuigkeiten/im Profil
       keepAccount(account);
       return send(res, 200, asUser(account, payload));
     }
@@ -1397,6 +1397,7 @@ const routes = {
     try {
       const c = new Link(cfg);
       await c.login();
+      if (kind === 'untis' && c.s?.personType === 12) return send(res, 400, { error: 'Das ist ein Eltern-Zugang. Den trägst du unter Profil → Kinder ein, dann siehst du dort alle deine Kinder.' });
       saveSession(c.session);
     } catch (e) {
       return send(res, 400, { error: e.code ? e.message : `${SCHOOL_NAMES[kind]} nicht erreichbar (${e.message})` });
@@ -1644,7 +1645,7 @@ const legal = (html) => html.replace(/\{\{(LEGAL_[A-Z_]+)\}\}/g, (m, k) => {
 // robots.txt, sitemap.xml und llms.txt liegen bewusst nicht in public/, damit sie je Instanz passen.
 const indexable = () => ACCOUNTS && !DEMO;
 const siteUrl = (req) => (process.env.PUBLIC_URL || `${https(req) ? 'https' : 'http'}://${req.headers.host}`).replace(/\/+$/, '');
-const SITE_PAGES = ['/', '/funktionen', '/beta', '/impressum.html', '/datenschutz.html'];
+const SITE_PAGES = ['/', '/funktionen', '/beta', '/impressum.html', '/datenschutz.html', '/agb.html'];
 function seoFile(req, res, pathname) {
   const site = siteUrl(req), txt = (type, body) => { res.writeHead(200, { 'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'public, max-age=3600' }); res.end(body); };
   if (pathname === '/robots.txt') {

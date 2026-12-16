@@ -2058,7 +2058,7 @@ async function openSettings() {
     <p class="footnote" id="cron-hint" style="margin-top:8px;text-align:left"></p></div>
     <div class="list card" style="margin-top:22px"><button class="row" id="logout"><span class="btn-plain danger">Abmelden</span></button></div>
     <p class="app-version"><button type="button" class="btn-link" id="news-open">Alltag v${esc(D.version || "")} · Neuigkeiten</button></p>
-    <p class="legal-links"><a target="_blank" rel="noopener" href="/impressum.html">Impressum</a><a target="_blank" rel="noopener" href="/datenschutz.html">Datenschutz</a></p>`);
+    <p class="legal-links"><a target="_blank" rel="noopener" href="/impressum.html">Impressum</a><a target="_blank" rel="noopener" href="/datenschutz.html">Datenschutz</a><a target="_blank" rel="noopener" href="/agb.html">Nutzungsbedingungen</a></p>`);
   $('#news-open').onclick = () => openNews();
   const co = $('#cancel-open');
   if (co) co.onclick = openCancel;

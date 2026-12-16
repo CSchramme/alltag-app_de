@@ -4,6 +4,10 @@
 // Punkte: Text oder { text, kind, need }. kind = neu (Standard) | besser | fix | familie (Symbol und Farbe in der App),
 // need: nur zeigen, wenn das Konto es hat ('family' = in einer Familie).
 module.exports = [
+  { version: '26.6.1', date: '2026-12-16', items: [
+    { text: 'Nutzungsbedingungen: kurz und verständlich, verlinkt unten im Profil. Beim Registrieren bestätigst du jetzt, dass du mindestens 16 bist oder deine Eltern einverstanden sind.', kind: 'neu' },
+    { text: 'WebUntis: Wer einen Eltern-Zugang als eigene Schulsoftware einträgt, bekommt jetzt einen klaren Hinweis auf Profil → Kinder statt einer Fehlermeldung.', kind: 'fix' },
+  ] },
   { version: '26.6.0', date: '2026-11-27', items: [
     { text: 'Nach jedem Update zeigt Alltag hier, was neu ist. Später findest du das im Profil ganz unten.', kind: 'neu' },
     { text: 'Auf Wunsch bekommst du bei jedem Update eine kurze Mail (Profil → Beta-Test).', kind: 'neu' },

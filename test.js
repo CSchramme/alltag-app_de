@@ -229,6 +229,9 @@ const { Edupage, snapshot, encodeRequestBody, decodeResponse, parseHome, isoDay 
   const uk = new U.Untis({ server: 'x.webuntis.com', school: 's', user: 'u', pass: 'p', child: '77' }), rpcs = [];
   Object.assign(uk, { s: { sid: '1', personId: 5, personType: 12 }, rpc: async (m, p) => { rpcs.push([m, p?.options?.element]); return []; }, rest: async () => ({ user: { students: [{ id: 77, displayName: 'Kim M' }, { id: 'x' }] } }) });
   await uk.lessons('2026-11-16', '2026-11-20');
+  const up = new U.Untis({ server: 'x.webuntis.com', school: 's', user: 'u', pass: 'p' }); // Eltern-Konto ohne Kind: klarer Hinweis statt „invalid elementType: 12“
+  Object.assign(up, { s: { sid: '1', personId: 5, personType: 12 }, rpc: async () => [] });
+  await assert.rejects(up.lessons('2026-11-16', '2026-11-20'), { code: 'credentials', message: /Profil → Kinder/ });
   assert.deepEqual([rpcs[1], await uk.children(), uk.forKid()], [['getTimetable', { id: 77, type: 5 }], [{ id: '77', name: 'Kim M' }], { studentId: 77 }]);
   const realFetch = global.fetch; // Schulmanager: nachgebauter Login eines Elternkontos mit zwei Kindern
   global.fetch = async (url) => new Response(JSON.stringify(/get-salt/.test(url) ? 'salz' : { jwt: 'j', user: { associatedParents: [{ student: { id: 1, firstname: 'Ada' } }, { student: { id: 2, firstname: 'Ben' } }] } }));
