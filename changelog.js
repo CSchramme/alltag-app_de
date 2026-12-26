@@ -9,6 +9,7 @@ module.exports = [
     { text: 'Der Dunkelmodus sieht jetzt aus wie eine Tafel.', kind: 'neu' },
     { text: 'Im Kalender hat jede Stunde ihre Fachfarbe, Entfall ist schraffiert.', kind: 'besser' },
     { text: 'Alltag hat ein neues Logo: der Tagesbogen, jetzt in Gelb.', kind: 'neu' },
+    { text: 'Startseite und Infoseiten kannst du oben rechts zwischen hell und dunkel umschalten.', kind: 'neu' },
   ] },
   { version: '26.6.1', date: '2026-12-16', items: [
     { text: 'Nutzungsbedingungen: kurz und verständlich, verlinkt unten im Profil. Beim Registrieren bestätigst du jetzt, dass du mindestens 16 bist oder deine Eltern einverstanden sind.', kind: 'neu' },
