@@ -3,17 +3,15 @@
 @font-face { font-family: "Figtree"; src: url("/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
 :root {
   color-scheme: light;
-  --cover: #ffcb2e; --on-cover: #1b2350; --cover-title: #1b2350; --cover-dots: radial-gradient(rgba(27, 35, 80, .13) 1px, transparent 1.4px) 0 0 / 22px 22px; --spine: #1b2350;
+  --cover: #ffcb2e; --on-cover: #1b2350; --cover-title: #1b2350; --cover-dots: var(--dots); --spine: #1b2350;
   --bg: #e7ebe6; --card: #fff; --edge: #d3d9d3; --label: #1b2350; --label2: #565d7c; --blue: #2d3fc4; --on-blue: #fff; --red: #cf3128; --margin: #e8998f;
-  --dots: radial-gradient(rgba(27, 35, 80, .17) 1px, transparent 1.4px) 0 0 / 22px 22px;
+  --dots: url("/punkte-hell.svg") 0 0 / 520px;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --cover: #0f241f; --on-cover: #f2f5ec; --cover-title: #ffcb2e; --cover-dots: var(--dots); --spine: #ffcb2e; /* nachts eine Tafel statt des gelben Umschlags */
   --bg: #16302a; --card: #1f4037; --edge: #2f5247; --label: #f2f5ec; --label2: #b3c6bb; --blue: #adc0ff; --on-blue: #12251e; --red: #ff9d8f; --margin: #a8685f;
-  --dots: radial-gradient(circle, rgba(222, 240, 226, .5) 0 .9px, transparent 1.4px) 37px 61px / 211px 197px,
-    radial-gradient(circle, rgba(255, 214, 92, .5) 0 1.1px, transparent 1.7px) 251px 97px / 379px 347px,
-    radial-gradient(circle, rgba(255, 255, 255, .35) 0 .7px, transparent 1.2px) 89px 173px / 317px 293px;
+  --dots: url("/punkte-dunkel.svg") 0 0 / 520px;
 }
 * { box-sizing: border-box; }
 body {

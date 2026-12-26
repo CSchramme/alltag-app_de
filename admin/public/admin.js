@@ -311,7 +311,10 @@ function pageInvites(main) {
   const d = S.data, nameOf = (id) => d.accounts.find((a) => a.id === id)?.name || 'gelöschtes Konto';
   const single = d.invites.filter((i) => !i.uses && i.open), flyers = d.invites.filter((i) => i.uses).reverse(), used = d.invites.filter((i) => !i.uses && i.usedBy).slice(-10).reverse();
   const until = (i) => (i.expires ? `gültig bis ${esc(F.short.format(new Date(i.expires)))}` : 'ohne Ablaufdatum');
-  main.innerHTML = `<div class="grid2">
+  const needed = d.codeNeeded !== false;
+  main.innerHTML = `${panel('Registrieren', '', `<label class="toggle"><span><b>Einladungscode verlangen</b><small>${needed ? 'Nur wer einen Code hat, kann ein Konto anlegen.' : 'Jeder kann ohne Code ein Konto anlegen. Die E-Mail-Adresse muss weiter bestätigt werden.'}</small></span>
+      <input type="checkbox" class="switch" id="code-needed"${needed ? ' checked' : ''}></label>`)}
+    <div class="grid2">
     ${panel('Einladung für eine Person', '6 Ziffern, nur einmal nutzbar.', `<form class="form" id="invite-form">${field('note', 'Für wen? (siehst nur du)', '', 'maxlength="80"')}
       ${pick('days', 'Gültig', [[7, '7 Tage'], ['unbegrenzt', 'ohne Ablaufdatum']], 7)}<button class="btn primary" type="submit">Einladungscode erstellen</button></form>
       ${list(single.map((i) => row(`<span class="code">${esc(shownCode(i.code))}</span>`, `${esc(i.note || 'ohne Notiz')} · ${until(i)}`,
@@ -328,6 +331,9 @@ function pageInvites(main) {
       `${esc(i.note || 'Flyer')} · ${i.unlimited ? `${i.usedCount} Anmeldungen` : `${i.usedCount} von ${i.uses} Anmeldungen`} · ${!i.open ? 'beendet' : until(i)}`,
       i.open ? `<button class="btn small" type="button" data-flyer="${esc(i.code)}">Flyer laden</button> <button class="btn small danger" type="button" data-del="${esc(i.code)}">Stoppen</button>` : chip('beendet'))), 'Noch keine Flyer.'))}
     ${used.length ? panel('Zuletzt eingelöste Einladungen', '', list(used.map((i) => row(`<span class="code">${esc(shownCode(i.code))}</span>`, `${esc(i.note || 'ohne Notiz')} → ${esc(nameOf(i.usedBy))}`)), '')) : ''}`;
+  $('#code-needed', main).onchange = async (e) => {
+    try { setData(await api('/api/admin/invite-codes', { method: 'POST', body: { needed: e.target.checked } })); toast(e.target.checked ? 'Registrieren nur noch mit Code' : 'Registrieren geht jetzt ohne Code'); render(); } catch (x) { fail(x); e.target.checked = !e.target.checked; }
+  };
   $('#invite-form', main).onsubmit = async (e) => {
     e.preventDefault();
     try { const r = await api('/api/admin/invites', { method: 'POST', body: formData(e.target) }); setData(r); render(); toast(`Code ${shownCode(r.created?.[0] || '')} erstellt`); } catch (x) { fail(x); }

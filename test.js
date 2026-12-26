@@ -478,7 +478,8 @@ const { Edupage, snapshot, encodeRequestBody, decodeResponse, parseHome, isoDay 
     }
     if (m && req.method === 'DELETE') { fakeAcc.list = fakeAcc.list.filter((x) => x.id !== m[1]); fakeAcc.deleted.push({ id: m[1], at: new Date().toISOString() }); return out(200, { ok: true }); }
     if (req.url === '/api/invites' && req.method === 'POST') { const code = String(482910 + fakeAcc.invites.length); fakeAcc.invites.push({ code, note: b.note, days: b.days, open: true }); return out(200, { invites: fakeAcc.invites, created: [code] }); }
-    if (req.url === '/api/invites') return out(200, { invites: fakeAcc.invites });
+    if (req.url === '/api/invites' && req.method === 'PATCH') fakeAcc.codeNeeded = b.codeNeeded;
+    if (req.url === '/api/invites') return out(200, { invites: fakeAcc.invites, codeNeeded: fakeAcc.codeNeeded !== false });
     if (/^\/api\/invites\//.test(req.url)) { fakeAcc.invites = fakeAcc.invites.filter((i) => !req.url.endsWith(i.code)); return out(200, { invites: fakeAcc.invites }); }
     if (req.url === '/api/clients' && req.method === 'POST') { const c = { id: `app-${fakeAcc.clients.length + 1}`, name: b.name, redirects: String(b.redirects).split(/\s+/) }; fakeAcc.clients.push(c); return out(200, { clients: fakeAcc.clients, created: c.id, secret: 'geheim' }); }
     if (req.url === '/api/clients') return out(200, { clients: fakeAcc.clients });
@@ -713,6 +714,8 @@ const { Edupage, snapshot, encodeRequestBody, decodeResponse, parseHome, isoDay 
     const inv = await (await post('/api/admin/invites', { note: 'Lea', days: 30 }, c1)).json();
     assert.deepEqual([inv.created.length, inv.invites[0].note, inv.invites[0].days], [1, 'Lea', 30]);
     assert.equal((await call(`/api/admin/invites/${inv.created[0]}`, { method: 'DELETE' }, c1)).status, 200);
+    assert.equal((await (await post('/api/admin/invite-codes', { needed: false }, c1)).json()).codeNeeded, false); // Einladungscodes ausschalten
+    assert.equal((await (await post('/api/admin/invite-codes', { needed: true }, c1)).json()).codeNeeded, true);
     assert.equal(fakeAcc.invites.length, 0);
     // Beta-Test statt Google Forms: Anmeldung ohne Konto, Einladung per Mail, Rückmeldung mit Tester-Infos, anonyme Abschlussumfrage
     const betaBody = { vorname: 'Mia', nachname: 'Muster', email: 'Mia@Example.org', alter: '14', land: 'Deutschland', schulsoftware: 'EduPage', geraete: ['Handy'],

@@ -5,7 +5,7 @@ const MM = 300 / 25.4;                       // Pixel je Millimeter bei 300 dpi
 export const BLEED = 3, TRIM_W = 105, TRIM_H = 148;
 export const W = Math.round((TRIM_W + 2 * BLEED) * MM), H = Math.round((TRIM_H + 2 * BLEED) * MM); // 1311 × 1819
 const X = Math.round((BLEED + 6) * MM);      // Text mindestens 6 mm innerhalb der Schnittkante
-const DOT = 5 * MM;                          // Punktraster 5 mm
+const DOT = 5 * MM;                          // mittlerer Abstand der Hintergrundpunkte
 const INK = '#1b2350', COVER = '#ffcb2e', PAPER = '#ffffff', SOFT = '#565d7c';
 const SANS = 'Figtree, "Segoe UI", -apple-system, system-ui, Roboto, sans-serif';
 const font = (weight, size) => `${weight} ${size}px ${SANS}`;
@@ -28,10 +28,17 @@ function roundRect(g, x, y, w, h, r) {
   g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r);
   g.closePath();
 }
-function ground(g, color, dot) { // Fläche mit dem Punktraster der App
+function ground(g, color, dot) { // Fläche mit gestreuten Punkten wie in der App; fester Startwert, damit jeder Flyer gleich aussieht
   g.fillStyle = color; g.fillRect(0, 0, W, H);
   g.fillStyle = dot;
-  for (let y = DOT / 2; y < H; y += DOT) for (let x = DOT / 2; x < W; x += DOT) { g.beginPath(); g.arc(x, y, 2.6, 0, Math.PI * 2); g.fill(); }
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, pts = [];
+  for (let i = 0; i < 9000; i++) {
+    const x = rnd() * W, y = rnd() * H, min = DOT * (.45 + rnd() * .75), r = 1.8 + rnd() * 2;
+    if (pts.some(([a, b]) => Math.hypot(a - x, b - y) < min)) continue;
+    pts.push([x, y]);
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  }
 }
 function at(g, x, y, deg, draw) { g.save(); g.translate(x, y); g.rotate(deg * Math.PI / 180); draw(); g.restore(); }
 function shadow(g, blur, y, alpha) { g.shadowColor = `rgba(27, 35, 80, ${alpha})`; g.shadowBlur = blur; g.shadowOffsetY = y; }

@@ -2704,7 +2704,7 @@ function loginMode() {
     const next = encodeURIComponent(`${location.pathname}${location.search}`);
     $('.login-error', f).insertAdjacentHTML('beforebegin', `<div class="konto-links">
       <a class="btn-primary pressable" href="${esc(info.accountsUrl)}/weiter?next=${next}">Anmelden</a>
-      <a class="btn-plain" href="${esc(info.accountsUrl)}/registrieren">Neu hier? Mit Einladungscode registrieren</a></div>`);
+      <a class="btn-second pressable" href="${esc(info.accountsUrl)}/registrieren">Jetzt registrieren</a></div>`);
   }
   $('#login [data-demo]').hidden = !(acc && info?.demo);
   $('#login [data-beta-link]').hidden = !acc;

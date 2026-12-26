@@ -6,7 +6,7 @@
   --label: #1b2350; --label2: #565d7c; --label3: #8a90a6;
   --blue: #2d3fc4; --violet: #5546b8; --red: #cf3128; --orange: #b85400; --mint: #0b7a68; --on-blue: #fff;
   --fill: rgba(27, 35, 80, .08); --hover: rgba(27, 35, 80, .035);
-  --dots: radial-gradient(rgba(27, 35, 80, .17) 1px, transparent 1.4px) 0 0 / 22px 22px;
+  --dots: url("/punkte-hell.svg") 0 0 / 520px;
   --shadow-card: none;
   --shadow-float: 0 10px 28px rgba(27, 35, 80, .16);
   --font: "Figtree", -apple-system, "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, sans-serif;
@@ -21,10 +21,7 @@
     --label: #f2f5ec; --label2: #b3c6bb; --label3: #7f978b;
     --blue: #adc0ff; --violet: #c3b5ff; --red: #ff9d8f; --orange: #ffba70; --mint: #84dcc8; --on-blue: #12251e;
     --fill: rgba(242, 245, 236, .1); --hover: rgba(242, 245, 236, .04);
-    --dots: radial-gradient(circle, rgba(222, 240, 226, .5) 0 .9px, transparent 1.4px) 37px 61px / 211px 197px,
-      radial-gradient(circle, rgba(222, 240, 226, .32) 0 .8px, transparent 1.3px) 149px 13px / 263px 239px,
-      radial-gradient(circle, rgba(255, 255, 255, .42) 0 .7px, transparent 1.2px) 89px 173px / 317px 293px,
-      radial-gradient(circle, rgba(255, 214, 92, .6) 0 1.1px, transparent 1.7px) 251px 97px / 379px 347px;
+    --dots: url("/punkte-dunkel.svg") 0 0 / 520px;
     --shadow-float: 0 12px 34px rgba(0, 0, 0, .4);
     color-scheme: dark;
   }

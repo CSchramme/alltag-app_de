@@ -250,7 +250,7 @@ async function adminData(extra = {}) { // Konten aus dem Abbild, Einladungscodes
   return { me: me()?.id || null, accountsUrl: ACCOUNTS_URL, accounts: accounts().map((a) => pubAccount(a, seen)), site: process.env.PUBLIC_URL || '',
     legal: legalInfo(), // Impressum-Angaben: Formular in der Verwaltung und Flyer
     plans: { list: PLANS, features: FEATURES, soon: SOON, visible: plansVisible() }, // Abo-Pläne für die Verwaltung
-    invites: extra.invites || (await accountsApi('/api/invites')).invites,
+    ...(await accountsApi('/api/invites')), // invites und codeNeeded (braucht Registrieren einen Code?)
     updateMail: { ...CHANGELOG[0], items: mailItems(CHANGELOG[0]), wanted: accounts().filter((a) => a.updateMail === true && a.emailOk && !a.disabled && !a.demo).length, sent: siteSettings().mailedVersion || null }, ...extra };
 }
 // Beta-Test: Anmeldungen, Rückmeldungen und Einstellungen der Instanz (Abschlussumfrage offen?)
@@ -991,6 +991,12 @@ const routes = {
     const r = await accountsApi('/api/invites', 'POST', { note: F.text(80)(b.note), days: Number(b.days) || 0, uses: Number(b.uses) || 0, count: Number(b.count) || 1,
       forever: b.days === 'unbegrenzt', unlimited: b.uses === 'unbegrenzt' });
     send(res, 200, await adminData({ invites: r.invites, created: r.created }));
+  },
+  'POST /api/admin/invite-codes': async (req, res) => { // Einladungscodes an- oder ausschalten
+    admin();
+    const b = await readJson(req);
+    await accountsApi('/api/invites', 'PATCH', { codeNeeded: b.needed !== false });
+    send(res, 200, await adminData());
   },
   'DELETE /api/admin/invites/:code': async (req, res, code) => {
     admin();

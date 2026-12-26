@@ -1,6 +1,6 @@
 // Service Worker (Alltag): immer zuerst frisch vom eigenen Server, offline der letzte Stand. Dazu Push-Mitteilungen.
-const CACHE = 'alltag-v8'; // hochzählen, wenn sich Dateien der App-Hülle ändern (z. B. Icons)
-const SHELL = ['/', '/app.css', '/app.js', '/recur.js', '/theme.js', '/formulare.js', '/formulare.css', '/manifest.webmanifest', '/icon-192.png', '/apple-touch-icon.png', '/figtree.woff2'];
+const CACHE = 'alltag-v9'; // hochzählen, wenn sich Dateien der App-Hülle ändern (z. B. Icons)
+const SHELL = ['/', '/app.css', '/app.js', '/recur.js', '/theme.js', '/formulare.js', '/formulare.css', '/manifest.webmanifest', '/icon-192.png', '/apple-touch-icon.png', '/figtree.woff2', '/punkte-hell.svg', '/punkte-dunkel.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));

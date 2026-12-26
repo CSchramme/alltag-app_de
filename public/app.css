@@ -884,14 +884,14 @@ button.banner { display: flex; text-align: left; }
 /* ================================================================ Öffentliche Version („modern“), Look „Schulheft“
    Der Server setzt data-skin="modern" für alltag-app.de und die Demo. Statt Glas: Hefte. Jedes Fach hat einen Umschlag in seiner
    Farbe, was gerade läuft liegt als Heft mit weißem Etikett oben, Ausgewähltes ist gelb markiert wie mit dem Textmarker.
-   Hell = Heft auf Umweltpapier mit Punktraster, dunkel = Tafel mit Kreidefarben und Sternenfeld. Die private App bleibt bei Liquid Glass. */
+   Hell = Heft auf Umweltpapier mit gestreuten Punkten, dunkel = Tafel mit Kreidefarben und Sternenfeld. Die private App bleibt bei Liquid Glass. */
 @font-face { font-family: "Figtree"; src: url("/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
 :root[data-skin="modern"] {
-  --cover: #ffcb2e; --cover-dot: rgba(27, 35, 80, .13); --on-cover: #1b2350; /* Umschlaggelb, Schrift darauf immer Tinte */
+  --cover: #ffcb2e; --on-cover: #1b2350; /* Umschlaggelb, Schrift darauf immer Tinte */
   --spine: #1b2350; --on-c: #fff; /* Heftrücken; Schrift auf Fachfarben */
   --bg: #e7ebe6; --edge-rgb: 231, 235, 230;
   --wall-base: #e7ebe6;
-  --dots: radial-gradient(rgba(27, 35, 80, .17) 1px, transparent 1.4px) 0 0 / 22px 22px;
+  --dots: url("/punkte-hell.svg") 0 0 / 520px;
   --blue: #2d3fc4; --indigo: #5546b8; --purple: #8a3aa6; --pink: #c92f70; --red: #cf3128; --orange: #b85400;
   --green: #1b7f48; --mint: #0b7a68; --teal: #11708d; --cyan: #1f74b0; --brown: #82552f;
   --label: #1b2350; --label2: #565d7c; --label3: #8a90a6;
@@ -907,16 +907,10 @@ button.banner { display: flex; text-align: left; }
   --font: "Figtree", -apple-system, "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, sans-serif;
 }
 :root[data-skin="modern"][data-theme="dark"] {
-  --cover-dot: rgba(27, 35, 80, .13);
   --spine: #0c1b16; --on-c: #12251e;
   --bg: #16302a; --edge-rgb: 22, 48, 42;
   --wall-base: #16302a;
-  /* Sternenfeld: fünf Punktmuster mit großen, krummen Kachelmaßen, damit kein Raster zu erkennen ist */
-  --dots: radial-gradient(circle, rgba(222, 240, 226, .5) 0 .9px, transparent 1.4px) 37px 61px / 211px 197px,
-    radial-gradient(circle, rgba(222, 240, 226, .32) 0 .8px, transparent 1.3px) 149px 13px / 263px 239px,
-    radial-gradient(circle, rgba(255, 255, 255, .42) 0 .7px, transparent 1.2px) 89px 173px / 317px 293px,
-    radial-gradient(circle, rgba(255, 214, 92, .6) 0 1.1px, transparent 1.7px) 251px 97px / 379px 347px,
-    radial-gradient(circle, rgba(255, 255, 255, .24) 0 .7px, transparent 1.2px) 5px 229px / 443px 401px;
+  --dots: url("/punkte-dunkel.svg") 0 0 / 520px;
   --blue: #adc0ff; --indigo: #c3b5ff; --purple: #e2adf5; --pink: #ffa9cb; --red: #ff9d8f; --orange: #ffba70;
   --green: #92dda6; --mint: #84dcc8; --teal: #8bd3e6; --cyan: #99cdf6; --brown: #dcb896;
   --label: #f2f5ec; --label2: #b3c6bb; --label3: #7f978b;
@@ -1045,6 +1039,39 @@ button.banner { display: flex; text-align: left; }
   :root[data-skin="modern"] #view-kalender .page .lesson { gap: 12px; padding: 12px 14px 12px 12px; }
   :root[data-skin="modern"] .page-day { margin-bottom: 14px; }
 }
+/* Handy und Tablet: Titel und Knöpfe in einer Zeile statt einer leeren Zeile darüber */
+@media (max-width: 899px) {
+  :root[data-skin="modern"] { --top: calc(var(--safe-t) + 64px); }
+  :root[data-skin="modern"] .view { padding-top: calc(var(--safe-t) + 14px); }
+  :root[data-skin="modern"] .large-title { padding: 0 4px 20px; }
+  :root[data-skin="modern"] .large-title h1 { font-size: clamp(27px, 8.8vw, 42px); }
+  :root[data-skin="modern"] :is(#me, #add, #search) { bottom: 6px; }
+  :root[data-skin="modern"] :is(.cal-tools, .week-nav) { margin-left: auto; margin-right: auto; }
+}
+@media (min-width: 700px) and (max-width: 899px) { /* Tablet hochkant: volle Breite, Heute zweispaltig, Kalender mit drei Tagen */
+  :root[data-skin="modern"] { --top: calc(var(--safe-t) + 80px); }
+  :root[data-skin="modern"] .view { padding: calc(var(--safe-t) + 26px) 36px calc(var(--safe-b) + 124px); }
+  :root[data-skin="modern"] .view > * { max-width: none; }
+  :root[data-skin="modern"] .large-title { padding-bottom: 26px; }
+  :root[data-skin="modern"] .large-title h1 { font-size: 48px; line-height: 50px; }
+  :root[data-skin="modern"] :is(#me, #add, #search) { bottom: 10px; right: 36px; }
+  :root[data-skin="modern"] #add { right: 92px; }
+  :root[data-skin="modern"] #search { right: 148px; }
+  .notes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .today-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; align-items: start; }
+  .today-grid .col > .section-title:first-child { margin-top: 0; }
+  #view-kalender .seg-bar { display: none; }
+  #view-kalender .pager { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 32px) / 3); gap: 16px; margin: 0 -36px; padding: 0 36px 10px; scroll-padding: 0 36px; scroll-snap-type: x proximity; }
+  #view-kalender .page { padding: 0; scroll-snap-stop: normal; }
+  .page-day { display: block; margin: 0 4px 14px; font-size: 16px; font-weight: 700; }
+  .page-day span { color: var(--label2); font-weight: 500; }
+  .page-day.today, .page-day.today span { color: var(--blue); }
+  :root[data-skin="modern"] #view-kalender .page .lesson { --inset: 12px; gap: 10px; padding: 11px 12px; }
+  :root[data-skin="modern"] #view-kalender .page .lesson .bar { margin: -11px 0 -11px -12px; }
+  #view-kalender .lesson .num, #view-kalender .row .chev { display: none; }
+  #view-kalender .lesson .time { width: 40px; }
+  #view-kalender .break { padding-left: 12px; }
+}
 @media (min-width: 1100px) { :root[data-skin="modern"] #tabbar { width: 740px; } }
 @media (min-width: 900px) and (max-width: 1099px) { :root[data-skin="modern"] #tabbar { left: 32px; translate: none; width: calc(100% - 232px); } } /* Platz für Suche, Plus und Profil rechts */
 :root[data-skin="modern"] #view-kalender .page .empty { padding-left: 8px; padding-right: 8px; }
@@ -1075,8 +1102,10 @@ button.banner { display: flex; text-align: left; }
 :root[data-skin="modern"] .landing {
   display: flex; flex-direction: column; justify-content: center; min-width: 0;
   padding: 44px clamp(28px, 4.5vw, 72px) 44px calc(28px + clamp(28px, 4.5vw, 72px)); color: var(--on-cover);
-  background: linear-gradient(90deg, var(--spine) 28px, transparent 28px), radial-gradient(var(--cover-dot) 1px, transparent 1.4px) 0 0 / 22px 22px, var(--cover);
+  background: linear-gradient(90deg, var(--spine) 28px, transparent 28px), var(--dots), var(--cover);
 }
+:root[data-skin="modern"] .landing { grid-area: 1 / 1; }
+:root[data-skin="modern"] .login-card { grid-area: 1 / 2; }
 .hero-title { margin: 0; max-width: 13em; font-size: clamp(34px, 4.5vw, 62px); line-height: 1; font-weight: 900; letter-spacing: -.03em; text-wrap: balance; }
 .hero-sub { margin: 22px 0 0; max-width: 36em; font-size: 17px; line-height: 1.5; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
@@ -1106,23 +1135,61 @@ button.banner { display: flex; text-align: left; }
 :root[data-skin="modern"] .login-card .login-fields input:not([type=radio]) { height: 50px; border-radius: 12px; font-size: 16px; letter-spacing: 0; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--label3); }
 :root[data-skin="modern"] .login-card .login-fields input:not([type=radio]):focus { box-shadow: inset 0 0 0 2.5px var(--blue); }
 :root[data-skin="modern"] .login-card .login-switch { text-align: center; }
+:root[data-skin="modern"] .konto-links a { line-height: 50px; white-space: nowrap; }
+:root[data-skin="modern"] .konto-links .btn-second { border-radius: 12px; font-weight: 700; color: #1b2350; background: #fff; box-shadow: inset 0 0 0 2px #1b2350; }
+:root[data-skin="modern"][data-theme="dark"] .konto-links .btn-second { color: #ffcb2e; background: transparent; box-shadow: inset 0 0 0 2px #ffcb2e; }
+/* Handy und Tablet hochkant: ein durchgehendes Blatt. Ganz oben Logo, Anmelden und Registrieren, darunter alles andere */
 @media (max-width: 860px) {
-  :root[data-skin="modern"] .login-wrap { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  :root[data-skin="modern"] .landing { padding: calc(var(--safe-t) + 32px) 20px 32px 36px; background: linear-gradient(90deg, var(--spine) 14px, transparent 14px), radial-gradient(var(--cover-dot) 1px, transparent 1.4px) 0 0 / 22px 22px, var(--cover); }
-  .hero-title { font-size: clamp(32px, 9.6vw, 48px); }
-  .hero-sub { margin-top: 16px; font-size: 16px; }
-  .week-demo { margin-top: 26px; }
-  .week-grid { grid-template-rows: auto repeat(6, 24px); gap: 3px; }
+  :root[data-skin="modern"] #login { color: var(--on-cover); background: var(--dots) local, var(--cover); }
+  :root[data-skin="modern"] .login-wrap { display: flex; flex-wrap: wrap; align-items: center; min-height: 0; padding: calc(var(--safe-t) + 14px) 20px 8px; }
+  :root[data-skin="modern"] :is(.landing, .login-card) { display: contents; }
+  :root[data-skin="modern"] .login-card::before, :root[data-skin="modern"] .login-card::after { content: none; }
+  .login-wrap > * > * { flex: 1 0 100%; min-width: 0; order: 2; }
+  :root[data-skin="modern"] .login-card .app-icon { content: url("/icon-tinte.svg"); flex: none; order: 1; width: 44px; height: 44px; margin: 0 12px 0 0; border-radius: 11px; }
+  :root[data-skin="modern"] .login-card h1 { flex: 1 0 50%; order: 1; margin: 0; font-size: 26px; line-height: 44px; color: inherit; }
+  :root[data-skin="modern"] .login-card :is(.login-fields, .konto-links) { margin: 20px 0 0; }
+  :root[data-skin="modern"] .login-card .login-fields + .login-error { margin: 10px 0; }
+  :root[data-skin="modern"] .login-card .btn-primary { color: #fff; background: #1b2350; }
+  :root[data-skin="modern"] .login-card :is(.login-error, .login-note) { color: inherit; font-weight: 600; }
+  :root[data-skin="modern"] .login-card .login-error:empty { display: block; min-height: 0; margin: 5px 0; }
+  .konto-links { grid-template-columns: 1fr 1fr; }
+  .login-wrap .landing > * { order: 3; }
+  :root[data-skin="modern"] .landing .hero-title { max-width: none; margin: 26px 0 0; font-size: clamp(33px, 10vw, 68px); }
+  .login-wrap .landing .week-demo { order: 4; max-width: none; margin-top: 24px; }
+  .login-wrap .landing :is(.hero-sub, .hero-cta, .hero-more) { order: 5; }
+  .hero-sub { max-width: none; margin-top: 26px; }
+  .hero-cta .btn-ghost { flex: 1 1 auto; justify-content: center; }
+  :root[data-skin="modern"] #login .legal-links a { color: inherit; }
+}
+@media (max-width: 599px) {
+  .hero-sub { font-size: 16px; }
+  .konto-links a { font-size: clamp(14px, 4.2vw, 17px); }
+  .week-grid { grid-template-rows: auto repeat(6, 26px); gap: 3px; }
   .week-grid b { font-size: 13px; }
-  .week-grid span { padding: 0 2px 0 8px; font-size: 11.5px; letter-spacing: -.02em; }
-  .week-note { right: -4px; top: calc(24px + 3 * 27px); padding: 6px 10px 7px; font-size: 12px; }
+  .week-grid span { padding: 0 2px 0 9px; font-size: 12px; letter-spacing: -.02em; }
+  .week-note { right: -4px; top: calc(24px + 3 * 29px); padding: 6px 10px 7px; font-size: 12px; }
   .week-note strong { font-size: 14px; }
-  :root[data-skin="modern"] .login-card { padding: 34px 22px 16px; }
+}
+@media (min-width: 600px) and (max-width: 860px) { /* Tablet: mehr Luft, Knöpfe rechts neben dem Logo */
+  :root[data-skin="modern"] .login-wrap { padding: calc(var(--safe-t) + 26px) clamp(32px, 6vw, 56px) 20px; }
+  :root[data-skin="modern"] .login-card .app-icon { width: 56px; height: 56px; border-radius: 14px; }
+  :root[data-skin="modern"] .login-card h1 { font-size: 32px; line-height: 56px; }
+  :root[data-skin="modern"] .login-card h1:has(~ .konto-links) { flex: 1 1 0; }
+  :root[data-skin="modern"] .login-card .konto-links { order: 1; flex: 0 0 340px; margin: 0 62px 0 0; }
+  :root[data-skin="modern"] .landing .hero-title { margin-top: 48px; }
+  .login-wrap .landing .week-demo { margin-top: 38px; }
+  .week-grid { grid-template-rows: auto repeat(6, 46px); gap: 6px; }
+  .week-grid b { font-size: 16px; }
+  .week-grid span { padding-left: 14px; font-size: 16px; }
+  .week-note { right: -8px; top: calc(28px + 3 * 52px); font-size: 16px; }
+  .week-note strong { font-size: 18px; }
+  .hero-sub { margin-top: 38px; font-size: 19px; }
+  .hero-cta .btn-ghost { flex: none; }
 }
 
 /* Startseite dunkel: Tafel statt gelbem Umschlag, Fächer in Kreidefarben */
-:root[data-skin="modern"][data-theme="dark"] .landing {
-  --cover: #0f241f; --on-cover: #f2f5ec; --spine: #ffcb2e; --cover-dot: rgba(222, 240, 226, .17);
+:root[data-skin="modern"][data-theme="dark"] #login {
+  --cover: #0f241f; --on-cover: #f2f5ec; --spine: #ffcb2e;
 }
 :root[data-skin="modern"][data-theme="dark"] .landing :is(.hero-title, .hero-more a) { color: #ffcb2e; }
 :root[data-skin="modern"][data-theme="dark"] .landing :focus-visible { outline-color: #ffcb2e; }
@@ -1136,9 +1203,12 @@ button.banner { display: flex; text-align: left; }
 :root[data-theme="dark"] .look-switch .sun { display: inline; }
 .look-switch:hover { background: color-mix(in srgb, var(--label) 16%, transparent); }
 @media (max-width: 860px) {
-  .look-switch { top: calc(var(--safe-t) + 14px); right: 14px; }
-  :root[data-skin="modern"] .landing { padding-top: calc(var(--safe-t) + 70px); }
+  .look-switch { top: calc(var(--safe-t) + 14px); right: 20px; }
+  :root[data-skin="modern"][data-theme="dark"] .login-card .app-icon { content: url("/icon.svg"); }
+  :root[data-skin="modern"][data-theme="dark"] .login-card .btn-primary { color: #1b2350; background: #ffcb2e; }
 }
+
+@media (min-width: 600px) and (max-width: 860px) { .look-switch { top: calc(var(--safe-t) + 32px); right: clamp(32px, 6vw, 56px); } }
 
 /* Impressum und Datenschutz verlinken (nur öffentliche Version, die private App braucht das nicht) */
 .legal-links { display: none; }
