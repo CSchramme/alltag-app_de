@@ -813,6 +813,33 @@ const { Edupage, snapshot, encodeRequestBody, decodeResponse, parseHome, isoDay 
   if (require('zlib').crc32) assert.equal(zbuf.readUInt32LE(14), require('zlib').crc32(Buffer.from('Hallo')));
   assert.equal(zbuf.subarray(35, 40).toString(), 'Hallo'); // 30 Byte Kopf + 5 Byte Name
 
+  // QR-Code: unabhängig zurücklesen (Format, Maske, Blöcke, Reed-Solomon-Prüfung) – der Text muss wieder herauskommen
+  const { qr } = await import(require('url').pathToFileURL(path.join(__dirname, 'public', 'flyer.mjs')).href);
+  const readQr = (q) => {
+    const n = q.length, v = (n - 17) / 4, EXP = [1], LOG = [];
+    for (let i = 1; i < 255; i++) EXP[i] = (EXP[i - 1] << 1) ^ (EXP[i - 1] & 128 ? 0x11d : 0);
+    EXP.forEach((x, i) => { LOG[x] = i; });
+    const a = [[8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8], [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]];
+    const b = [...Array.from({ length: 7 }, (_, i) => [n - 1 - i, 8]), ...Array.from({ length: 8 }, (_, i) => [8, n - 8 + i])];
+    const word = (l) => l.reduce((s, [r, c]) => (s << 1) | (q[r][c] ? 1 : 0), 0), f = word(a);
+    assert.equal(f, word(b));
+    const M = [0x5412, 0x5125, 0x5e7c, 0x5b4b, 0x45f9, 0x40ce, 0x4f97, 0x4aa0].indexOf(f); // Tabelle der Norm für Stufe M
+    assert.ok(M >= 0);
+    const inv = [(i, j) => (i + j) % 2 === 0, (i) => i % 2 === 0, (i, j) => j % 3 === 0, (i, j) => (i + j) % 3 === 0, (i, j) => (Math.floor(i / 2) + Math.floor(j / 3)) % 2 === 0,
+      (i, j) => (i * j) % 2 + (i * j) % 3 === 0, (i, j) => ((i * j) % 2 + (i * j) % 3) % 2 === 0, (i, j) => ((i * j) % 3 + (i + j) % 2) % 2 === 0][M];
+    const isFn = (r, c) => (r < 9 && c < 9) || (r < 9 && c >= n - 8) || (r >= n - 8 && c < 9) || r === 6 || c === 6 || (v > 1 && Math.abs(r - n + 7) < 3 && Math.abs(c - n + 7) < 3);
+    const bits = [];
+    for (let c = n - 1, up = true; c > 0; c -= 2, up = !up) { if (c === 6) c--; for (let i = 0; i < n; i++) for (const x of [c, c - 1]) { const r = up ? n - 1 - i : i; if (!isFn(r, x)) bits.push(q[r][x] !== inv(r, x) ? 1 : 0); } }
+    const total = [26, 44, 70, 100, 134, 172][v - 1], ec = [10, 16, 26, 18, 24, 16][v - 1], nb = [1, 1, 1, 2, 2, 4][v - 1];
+    const cw = Array.from({ length: total }, (_, i) => parseInt(bits.slice(i * 8, i * 8 + 8).join(''), 2)), blocks = Array.from({ length: nb }, (_, k) => cw.filter((_, i) => i % nb === k));
+    for (const bl of blocks) for (let s = 0; s < ec; s++) assert.equal(bl.reduce((acc, x) => (acc ? EXP[(LOG[acc] + s) % 255] : 0) ^ x, 0), 0);
+    const d = blocks.flatMap((bl) => bl.slice(0, total / nb - ec)).map((x) => x.toString(2).padStart(8, '0')).join('');
+    assert.equal(d.slice(0, 4), '0100');
+    return Buffer.from(Array.from({ length: parseInt(d.slice(4, 12), 2) }, (_, i) => parseInt(d.slice(12 + i * 8, 20 + i * 8), 2))).toString();
+  };
+  for (const t of ['https://a.de', 'https://alltag-app.de', 'https://alltag-app.de/beta?ä=1', `https://${'x'.repeat(50)}.de`, `https://${'y'.repeat(70)}.de`, `https://${'z'.repeat(95)}.de`]) assert.equal(readQr(qr(t)), t);
+  assert.equal(qr('x'.repeat(200)), null);
+
   // Druck-PDF: zwei Seiten A6 mit Beschnitt, Querverweise (xref) zeigen genau auf die Objekte
   const { pdf } = await import(require('url').pathToFileURL(path.join(__dirname, 'public', 'flyer.mjs')).href);
   const pbuf = Buffer.from(await pdf([{ data: Buffer.from([0xff, 0xd8, 0xff, 0xd9]), w: 2, h: 2 }, { data: Buffer.from([0xff, 0xd8, 0xff, 0xd9]), w: 2, h: 2 }]).arrayBuffer());

@@ -13,10 +13,10 @@ if (!/^https?:\/\/[\w.-]+(:\d+)?$/.test(API)) {
 }
 const OWN = path.join(__dirname, 'public'), SHARED = path.join(__dirname, '..', 'public');
 // Aus der App mitbenutzt: Flyer-Baukasten (lädt /icon.svg) und die Formulare des Beta-Tests (Auswertung, CSV)
-const FILES = { '/admin.js': OWN, '/admin.css': OWN, '/flyer.mjs': SHARED, '/formulare.js': SHARED, '/icon.svg': SHARED };
-const TYPES = { '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' };
+const FILES = { '/admin.js': OWN, '/admin.css': OWN, '/flyer.mjs': SHARED, '/formulare.js': SHARED, '/icon.svg': SHARED, '/figtree.woff2': SHARED };
+const TYPES = { '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 // Bilder der Rückmeldungen kommen von der App; Flyer-Vorschau als blob:
-const CSP = `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: ${API}; connect-src ${API}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`;
+const CSP = `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: ${API}; connect-src ${API}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`;
 
 http.createServer((req, res) => {
   const p = new URL(req.url, 'http://x').pathname, secure = req.socket.encrypted || req.headers['x-forwarded-proto'] === 'https';

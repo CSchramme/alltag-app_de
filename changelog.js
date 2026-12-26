@@ -4,6 +4,12 @@
 // Punkte: Text oder { text, kind, need }. kind = neu (Standard) | besser | fix | familie (Symbol und Farbe in der App),
 // need: nur zeigen, wenn das Konto es hat ('family' = in einer Familie).
 module.exports = [
+  { version: '26.7.0', date: '2026-12-26', items: [
+    { text: 'Neues Aussehen: Jedes Fach hat jetzt einen Umschlag in seiner Farbe, wie deine Schulhefte. Was gerade läuft, liegt oben mit Etikett.', kind: 'neu' },
+    { text: 'Der Dunkelmodus sieht jetzt aus wie eine Tafel.', kind: 'neu' },
+    { text: 'Im Kalender hat jede Stunde ihre Fachfarbe, Entfall ist schraffiert.', kind: 'besser' },
+    { text: 'Alltag hat ein neues Logo: der Tagesbogen, jetzt in Gelb.', kind: 'neu' },
+  ] },
   { version: '26.6.1', date: '2026-12-16', items: [
     { text: 'Nutzungsbedingungen: kurz und verständlich, verlinkt unten im Profil. Beim Registrieren bestätigst du jetzt, dass du mindestens 16 bist oder deine Eltern einverstanden sind.', kind: 'neu' },
     { text: 'WebUntis: Wer einen Eltern-Zugang als eigene Schulsoftware einträgt, bekommt jetzt einen klaren Hinweis auf Profil → Kinder statt einer Fehlermeldung.', kind: 'fix' },

@@ -8,7 +8,7 @@
     root.dataset.theme = dark ? 'dark' : 'light';
     root.dataset.glass = get('glass', 'tinted');
     const meta = document.querySelector('meta[name=theme-color]');
-    if (meta) meta.content = dark ? '#0b0d14' : '#EEF1F8';
+    if (meta) meta.content = root.dataset.skin === 'modern' ? (dark ? '#16302a' : '#e7ebe6') : dark ? '#0b0d14' : '#EEF1F8';
   };
   window.applyLook();
   if (mq.addEventListener) mq.addEventListener('change', window.applyLook);

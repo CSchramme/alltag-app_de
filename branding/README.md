@@ -2,7 +2,7 @@
 
 **Slogan:** Kalender, Stundenplan, Hausaufgaben. Alles in einer App.
 
-**Logo „Tagesbogen“:** Der Bogen ist der Tag von früh bis spät, der Punkt steht für „jetzt“. Der kräftige Teil des Bogens ist der Teil des Tages, der schon vorbei ist.
+**Logo „Tagesbogen“:** Der Bogen ist der Tag von früh bis spät, der Punkt steht für „jetzt“. Der kräftige Teil des Bogens ist der Teil des Tages, der schon vorbei ist. Seit Dezember 2026 flach und ohne Farbverlauf.
 
 ## Dateien
 
@@ -10,9 +10,8 @@
 |---|---|
 | `alltag-logo.png` | Logo mit Schriftzug, dunkle Schrift – für helle Flächen (Plakat, Folien) |
 | `alltag-logo-weiss.png` | Logo mit Schriftzug, weiße Schrift – für dunkle Flächen |
-| `alltag-icon.svg`, `alltag-icon-2048.png` | Icon allein, dunkel (Hauptvariante) |
-| `alltag-icon-hell.svg`, `alltag-icon-hell-2048.png` | Icon allein, hell – für dunkle Fotos oder Hintergründe |
-
+| `alltag-icon.svg`, `alltag-icon-2048.png` | Icon allein, gelbe Kachel (Hauptvariante) – für helle und dunkle Flächen |
+| `alltag-icon-tinte.svg`, `alltag-icon-tinte-2048.png` | Icon allein, Kachel in Tinte – für gelbe Flächen; SVG = `public/icon-tinte.svg` |
 | `alltag-mail-logo.svg`, `alltag-mail-logo-1024.png` | Absender-Bild in Mail-Apps (randlos, wird rund ausgeschnitten); SVG = `public/bimi.svg` |
 
 SVG lässt sich beliebig groß drucken, PNG reicht bis etwa 17 cm Breite bei 300 dpi.
@@ -26,25 +25,26 @@ Voraussetzungen erfüllt (Stand 26.11.2026): SPF `-all`, DKIM-Schlüssel `defaul
 - **Gmail:** nur BIMI mit Zertifikat (CMC ab ca. 650 $/Jahr, VMC mit eingetragener Marke) – vorerst nicht.
 - Outlook zeigt keine Absender-Logos.
 
+## Look „Schulheft“ (seit Dezember 2026)
+
+Hefte mit farbigem Umschlag je Fach, weißem Etikett und dunklem Rücken. Hell ist es ein Heft auf Umweltpapier mit Punktraster, dunkel eine Tafel mit Kreidefarben und Sternenfeld. Was ausgewählt ist, ist gelb markiert. Keine Farbverläufe, auch nicht im Logo.
+
 ## Farben
 
-| Name | Hex | Wofür |
-|---|---|---|
-| Morgenblau | `#2E6BF0` | Hauptfarbe, Schule, Knöpfe (weiße Schrift) |
-| Abendrosa | `#FF5F86` | Privates, Geburtstage |
-| Apricot | `#FFAE57` | Hinweise, Countdown |
-| Minze | `#1FBF9F` | Erledigt, Lernzeit |
-| Tinte | `#131A30` | Text, dunkle Flächen |
-| Nebel | `#EEF1F8` | Hintergrund |
+| Name | Hell | Dunkel (Tafel) | Wofür |
+|---|---|---|---|
+| Umschlaggelb | `#FFCB2E` | `#FFCB2E` | Umschlag, Flyer, Markierung (Schrift immer Tinte) |
+| Tinte | `#1B2350` | `#F2F5EC` (Kreide) | Text, Heftrücken, Leiste |
+| Tintenblau | `#2D3FC4` | `#ADC0FF` | Knöpfe, Links |
+| Umweltpapier / Tafel | `#E7EBE6` | `#16302A` | Hintergrund |
+| Blatt | `#FFFFFF` | `#1F4037` | Karten, Etikett |
+| Korrekturrot | `#CF3128` | `#FF9D8F` | Entfall, Prüfungen |
 
-Auf Abendrosa, Apricot und Minze immer Tinte als Schriftfarbe, nie Weiß.
+Fachfarben hell mit weißer Schrift, dunkel mit dunkler Schrift: die Variablen `--blue` bis `--brown` am Ende von `public/app.css` (alle mindestens 4,5:1).
 
 ## Schrift
 
-- **Outfit** (fett, 600/700) für Schriftzug und Überschriften
-- **Inter** (400/600) für Fließtext und Zahlen
-
-Beide kostenlos bei Google Fonts. In der App selbst bleibt die Systemschrift.
+**Figtree** (SIL Open Font License) für alles: 900 für Titel, 800 für Überschriften, 500 für Text. Datei: `public/figtree.woff2`, variabel von 300 bis 900. Die private App bleibt bei der Systemschrift. Auch der Schriftzug in den Logo-Dateien ist Figtree 900.
 
 ## Regeln
 

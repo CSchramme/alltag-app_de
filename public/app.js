@@ -432,8 +432,8 @@ function heroHTML() {
       : { title: a.e.title, sub: a.e.location, c: CAT[a.e.category] || CAT.privat, attrs: `data-event="${esc(a.e.id)}"`, alert: '', what: 'Termin' });
   const card = ({ kicker, title, sub, c, attrs = '', alert = '', progress, left, right }) => `
     <button class="hero glass pressable${alert ? ' alert' : ''}" style="--c:${c}" ${attrs}>
-      <div class="kicker">${esc(kicker)}</div><div class="subject">${esc(title)}</div>${sub ? `<div class="where">${esc(sub)}</div>` : ''}
-      ${alert ? `<div class="change-text">${esc(alert)}</div>` : ''}
+      <div class="tag"><div class="kicker">${esc(kicker)}</div><div class="subject">${esc(title)}</div>${sub ? `<div class="where">${esc(sub)}</div>` : ''}
+      ${alert ? `<div class="change-text">${esc(alert)}</div>` : ''}</div>
       ${progress !== undefined ? `<div class="progress"><i style="--p:${progress.toFixed(3)}"></i></div>` : ''}
       ${left || right ? `<div class="foot"><span>${left || ''}</span><span>${right || ''}</span></div>` : ''}</button>`;
   if (cur) {
@@ -1735,7 +1735,7 @@ async function openTeacher(id) {
   const state = cur ? ['Jetzt · bis ' + cur.end, cur.rooms.map(room).join(', ') || 'Unterricht', info(cur)]
     : next ? [`Gerade frei · ab ${next.start}`, next.rooms.map(room).join(', ') || next.subject, info(next)]
       : ['Heute', act.length ? 'Kein Unterricht mehr' : 'Kein Unterricht', ''];
-  sheetBody.innerHTML = `<div class="hero glass" style="--c:${colorOf(p.name)}"><div class="kicker">${esc(state[0])}</div><div class="subject">${esc(state[1])}</div>${state[2] ? `<div class="where">${esc(state[2])}</div>` : ''}</div>
+  sheetBody.innerHTML = `<div class="hero glass" style="--c:${colorOf(p.name)}"><div class="tag"><div class="kicker">${esc(state[0])}</div><div class="subject">${esc(state[1])}</div>${state[2] ? `<div class="where">${esc(state[2])}</div>` : ''}</div></div>
     ${source === 'regular' ? '<p class="footnote" style="text-align:left;margin:8px 4px 0">Laut regulärem Stundenplan der Schule – Vertretungen sind hier nicht berücksichtigt.</p>' : ''}
     ${lessons.length ? `<p class="label-sm">Heute</p><div class="list card">${lessons.map((l) => `
       <div class="row lesson${l === cur ? ' now' : ''}${l.cancelled ? ' cancelled' : ''}" style="--c:${colorOf(l.subject)}">
@@ -1798,12 +1798,13 @@ function drawWallpaper(week) {
   const W = phone ? Math.round(sw * dpr) : 1179, H = phone ? Math.round(sh * dpr) : 2556, u = W / 100;
   const cv = Object.assign(document.createElement('canvas'), { width: W, height: H }), g = cv.getContext('2d');
   const css = getComputedStyle(document.documentElement), tone = (s) => css.getPropertyValue(colorOf(s).slice(4, -1)).trim() || '#2e6bf0'; // „var(--blue)“ → --blue
-  const dark = document.documentElement.dataset.theme === 'dark', ink = dark ? '#e8ecf7' : '#131a30', muted = dark ? 'rgba(232,236,247,.55)' : 'rgba(19,26,48,.5)';
-  const font = (w, s) => `${w} ${Math.round(s)}px -apple-system, system-ui, "Segoe UI", Roboto, sans-serif`;
+  const heft = document.documentElement.dataset.skin === 'modern', onTone = heft ? css.getPropertyValue('--on-c').trim() : '#fff'; // öffentliche Version: Look „Schulheft“
+  const dark = document.documentElement.dataset.theme === 'dark', ink = dark ? '#e8ecf7' : '#131a30', muted = heft ? (dark ? 'rgba(242,245,236,.66)' : 'rgba(27,35,80,.7)') : dark ? 'rgba(232,236,247,.55)' : 'rgba(19,26,48,.5)';
+  const font = (w, s) => `${w} ${Math.round(s)}px ${heft ? 'Figtree, ' : ''}-apple-system, system-ui, "Segoe UI", Roboto, sans-serif`;
   const bg = g.createLinearGradient(0, 0, 0, H);
-  (dark ? [[0, '#172150'], [0.55, '#111836'], [1, '#0c1229']] : [[0, '#f6f8fd'], [1, '#e2e8f6']]).forEach(([o, c]) => bg.addColorStop(o, c));
+  (heft ? [[0, css.getPropertyValue('--bg').trim()], [1, css.getPropertyValue('--bg').trim()]] : dark ? [[0, '#172150'], [0.55, '#111836'], [1, '#0c1229']] : [[0, '#f6f8fd'], [1, '#e2e8f6']]).forEach(([o, c]) => bg.addColorStop(o, c));
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  for (const [x, y, c] of [[W * 0.9, H * 0.05, 'rgba(255,95,134,'], [0, H, 'rgba(46,107,240,']]) {
+  if (!heft) for (const [x, y, c] of [[W * 0.9, H * 0.05, 'rgba(255,95,134,'], [0, H, 'rgba(46,107,240,']]) {
     const r = g.createRadialGradient(x, y, 0, x, y, W);
     r.addColorStop(0, `${c}${dark ? 0.28 : 0.16})`); r.addColorStop(1, `${c}0)`);
     g.fillStyle = r; g.fillRect(0, 0, W, H);
@@ -1825,17 +1826,16 @@ function drawWallpaper(week) {
       if (!ls.length) { g.fillStyle = dark ? 'rgba(255,255,255,.05)' : 'rgba(19,26,48,.05)'; g.fill(); return; }
       g.fillStyle = tone(ls[0].subject); g.fill();
       const name = [...new Set(ls.map((l) => l.short || l.subject))].join('/'), room = h > 6 * u ? [...new Set(ls.flatMap((l) => l.rooms || []))].join(' ') : '';
-      g.fillStyle = '#fff'; g.font = font(700, Math.min(3.6 * u, h * 0.4)); g.fillText(name, x + w / 2, yy + h * (room ? 0.4 : 0.5), w - 1.2 * u);
+      g.fillStyle = onTone; g.font = font(700, Math.min(3.6 * u, h * 0.4)); g.fillText(name, x + w / 2, yy + h * (room ? 0.4 : 0.5), w - 1.2 * u);
       if (room) { g.globalAlpha = 0.85; g.font = font(500, Math.min(2.2 * u, h * 0.24)); g.fillText(room, x + w / 2, yy + h * 0.72, w - 1.2 * u); g.globalAlpha = 1; }
     });
   });
   // Tagesbogen + Name, klein unten in der Mitte
-  const s = 4.4 * u, fx = W / 2 - 7.5 * u, fy = H * 0.895, arc = g.createLinearGradient(22, 0, 78, 0);
-  [[0, '#5b8cff'], [0.55, '#ff5f86'], [1, '#ffae57']].forEach(([o, c]) => arc.addColorStop(o, c));
-  g.save(); g.translate(fx, fy - 0.45 * s); g.scale(s / 100, s / 100); g.lineCap = 'round'; g.lineWidth = 9;
-  g.strokeStyle = dark ? 'rgba(255,255,255,.18)' : 'rgba(19,26,48,.15)'; g.stroke(new Path2D('M22 58A28 28 0 0 1 78 58'));
-  g.strokeStyle = arc; g.stroke(new Path2D('M22 58A28 28 0 0 1 58.65 31.37'));
-  g.beginPath(); g.arc(58.65, 31.37, 7.2, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 3.4; g.strokeStyle = '#ff6f86'; g.stroke(); g.restore();
+  const s = 4.4 * u, fx = W / 2 - 7.5 * u, fy = H * 0.895, bow = dark ? '#ffcb2e' : '#1b2350';
+  g.save(); g.translate(fx, fy - 0.52 * s); g.scale(s / 100, s / 100); g.lineCap = 'round'; g.lineWidth = 12;
+  g.strokeStyle = dark ? 'rgba(255,255,255,.25)' : 'rgba(19,26,48,.2)'; g.stroke(new Path2D('M21 57A29 29 0 0 1 79 57'));
+  g.strokeStyle = bow; g.stroke(new Path2D('M21 57A29 29 0 0 1 67.85 34.15')); g.lineWidth = 9; g.stroke(new Path2D('M21 76H79'));
+  g.beginPath(); g.arc(67.85, 34.15, 12, 0, Math.PI * 2); g.fillStyle = dark ? '#fff' : '#cf3128'; g.fill(); g.restore();
   g.textAlign = 'left'; g.fillStyle = muted; g.font = font(650, 2.8 * u); g.fillText('Alltag', fx + s * 0.95, fy);
   return cv;
 }
